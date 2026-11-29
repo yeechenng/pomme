@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #060b16;
+  --bg-surface: rgba(9, 17, 32, 0.62);
+  --bg-surface-solid: #0a1222;
+  --bg-elevated: rgba(11, 21, 40, 0.84);
+  --bg-score: rgba(8, 15, 28, 0.35);
+
+  --border-hairline: rgba(147, 197, 253, 0.18);
+  --border-subtle: rgba(186, 230, 253, 0.09);
+  --border-strong: rgba(103, 232, 249, 0.42);
+
+  --text-primary: #eef6ff;
+  --text-secondary: #a4bdd6;
+  --text-muted: #617a96;
+
+  /* Cyan / Pale-Blue / Pale-Yellow Starlight Palette */
+  --accent-gold: #fde68a;        /* 淡黄星光 (Right hand / highlights) */
+  --accent-gold-bright: #fef3c7;
+  --accent-gold-soft: rgba(253, 230, 138, 0.14);
+
+  --accent-cyan: #67e8f9;        /* 清澈青色 */
+  --accent-cyan-soft: rgba(103, 232, 249, 0.14);
+
+  --accent-lh: #93c5fd;          /* 淡蓝星辉 (Left hand) */
+  --accent-lh-bright: #dbeafe;
+  --accent-lh-soft: rgba(147, 197, 253, 0.15);
+
+  --accent-error: #f87171;
+  --accent-error-soft: rgba(248, 113, 113, 0.2);
+  --accent-success: #5eead4;
+
+  --staff-line: rgba(196, 224, 248, 0.23);
+  --barline: rgba(196, 224, 248, 0.38);
+  --note-default: #eaf4ff;
+  --note-dimmed: rgba(196, 224, 248, 0.2);
+  --note-hit: #fef08a;
+  --note-active: #ffffff;
+
+  --nebula-cyan: rgba(94, 234, 212, 0.14);
+  --nebula-blue: rgba(125, 185, 255, 0.16);
+  --nebula-yellow: rgba(253, 230, 138, 0.1);
+
+  --playhead-tail-mid: rgba(147, 197, 253, 0.08);
+  --playhead-tail-head: rgba(253, 230, 138, 0.24);
+  --playhead-core-top: rgba(254, 243, 199, 0.68);
+  --playhead-core-bot: rgba(147, 197, 253, 0.52);
+  --playhead-halo: rgba(253, 230, 138, 0.55);
+
+  --prism-gradient: linear-gradient(90deg, #67e8f9, #93c5fd, #fde68a, #5eead4, #67e8f9);
+  --key-white-bg: linear-gradient(180deg, #eef5fc 0%, #dce8f5 86%, #c4d6ea 100%);
+  --key-white-border: rgba(6, 11, 22, 0.58);
+  --key-black-bg: linear-gradient(180deg, #1f2d45 0%, #0f1829 65%, #070c17 100%);
+  --key-black-border: rgba(147, 197, 253, 0.22);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f2f7fc;
+  --bg-surface: rgba(248, 252, 255, 0.72);
+  --bg-surface-solid: #f7fbff;
+  --bg-elevated: rgba(255, 255, 255, 0.9);
+  --bg-score: rgba(255, 255, 255, 0.45);
+
+  --border-hairline: rgba(56, 152, 188, 0.2);
+  --border-subtle: rgba(16, 40, 68, 0.08);
+  --border-strong: rgba(14, 165, 233, 0.42);
+
+  --text-primary: #0f2036;
+  --text-secondary: #4c647f;
+  --text-muted: #8299b3;
+
+  --accent-gold: #c9972e;
+  --accent-gold-bright: #e0ad3e;
+  --accent-gold-soft: rgba(234, 179, 8, 0.13);
+
+  --accent-cyan: #0891b2;
+  --accent-cyan-soft: rgba(8, 145, 178, 0.11);
+
+  --accent-lh: #2b74c7;
+  --accent-lh-bright: #3b82f6;
+  --accent-lh-soft: rgba(59, 130, 246, 0.12);
+
+  --accent-error: #dc2626;
+  --accent-error-soft: rgba(220, 38, 38, 0.14);
+  --accent-success: #0d9488;
+
+  --staff-line: rgba(18, 42, 70, 0.22);
+  --barline: rgba(18, 42, 70, 0.4);
+  --note-default: #122338;
+  --note-dimmed: rgba(18, 35, 56, 0.18);
+  --note-hit: #0891b2;
+  --note-active: #000000;
+
+  --nebula-cyan: rgba(103, 232, 249, 0.22);
+  --nebula-blue: rgba(147, 197, 253, 0.24);
+  --nebula-yellow: rgba(254, 240, 138, 0.26);
+
+  --playhead-tail-mid: rgba(59, 130, 246, 0.08);
+  --playhead-tail-head: rgba(234, 179, 8, 0.24);
+  --playhead-core-top: rgba(217, 159, 32, 0.62);
+  --playhead-core-bot: rgba(59, 130, 246, 0.48);
+  --playhead-halo: rgba(234, 179, 8, 0.45);
+
+  --prism-gradient: linear-gradient(90deg, #06b6d4, #60a5fa, #eab308, #14b8a6, #06b6d4);
+  --key-white-bg: linear-gradient(180deg, #ffffff 0%, #f5f9fe 86%, #e1ebf5 100%);
+  --key-white-border: rgba(15, 32, 54, 0.2);
+  --key-black-bg: linear-gradient(180deg, #243652 0%, #152236 65%, #0c1422 100%);
+  --key-black-border: rgba(56, 189, 248, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Noto Sans SC", "Inter", sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft Celestial Nebula Veil (Cyan + Pale Blue + Pale Yellow) */
+.aurora-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.nebula-cloud {
+  position: absolute;
+  border-radius: 50%;
+  /* Pure soft radial gradient instead of GPU-heavy filter: blur(110px) — 20x faster on tablets/laptops! */
+  will-change: transform;
+  animation: nebulaFloat 28s ease-in-out infinite alternate;
+}
+
+.nebula-1 {
+  width: 78vw;
+  height: 62vh;
+  top: -22vh;
+  left: -12vw;
+  background: radial-gradient(ellipse at center, var(--nebula-cyan) 0%, transparent 66%);
+}
+
+.nebula-2 {
+  width: 74vw;
+  height: 64vh;
+  top: 6vh;
+  right: -18vw;
+  background: radial-gradient(ellipse at center, var(--nebula-blue) 0%, transparent 66%);
+  animation-delay: -9s;
+}
+
+.nebula-3 {
+  width: 66vw;
+  height: 54vh;
+  bottom: -4vh;
+  left: 14vw;
+  background: radial-gradient(ellipse at center, var(--nebula-yellow) 0%, transparent 68%);
+  animation-delay: -16s;
+}
+
+@keyframes nebulaFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 2.5%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-2.5%, -2%, 0) scale(0.97);
+  }
+}
+
+/* Organic drifting motion for theory starlight dots */
+@keyframes organicDrift {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  33% {
+    transform: translate(2.5px, -3px);
+  }
+  66% {
+    transform: translate(-2px, -1.5px);
+  }
+}
+
+.theory-star-float {
+  animation: organicDrift 6.5s ease-in-out infinite;
+}
+
+/* Soft, free-breathing starlight pulse for target piano keys */
+@keyframes keyLightBreathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.key-bloom-breathe {
+  animation: keyLightBreathe 2.6s ease-in-out infinite;
+}
+
+.prism-beam {
+  background: var(--prism-gradient);
+  background-size: 240% 100%;
+  animation: prismFlow 10s linear infinite;
+}
+
+@keyframes prismFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 240% 50%;
+  }
+}
+
+:root {
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ease-silk: cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+
+/* Soft elastic spring entrance for popovers & drawers */
+@keyframes popoverSpringIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.popover-spring {
+  animation: popoverSpringIn 0.24s cubic-bezier(0.22, 1.12, 0.36, 1) both;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.38),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+}
+
+.spring-btn {
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1.2, 0.36, 1),
+    background-color 0.06s linear,
+    border-color 0.06s linear,
+    color 0.06s linear,
+    opacity 0.06s linear;
+}
+
+.spring-btn:active {
+  transform: scale(0.96);
+}
+
+/* Sleek iOS-style Toggle Switch */
+.ios-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 32px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  transition: background-color 0.18s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ios-switch[data-checked="true"] {
+  background: var(--accent-cyan);
+}
+.ios-switch-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+  transform: translateX(2px);
+  transition: transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+.ios-switch[data-checked="true"] .ios-switch-thumb {
+  transform: translateX(16px);
+}
+
+.prism-glass {
+  background: var(--bg-surface);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+input[type="range"].klavier-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--border-subtle);
+  height: 3px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].klavier-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent-cyan);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 0 10px var(--accent-cyan);
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1.3, 0.36, 1), box-shadow 0.22s ease;
+}
+
+input[type="range"].klavier-range::-webkit-slider-thumb:hover {
+  transform: scale(1.22);
+  box-shadow: 0 0 14px var(--accent-cyan);
+}
