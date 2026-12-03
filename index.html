@@ -18,7 +18,31 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p style="color:#9ab;font:14px sans-serif;padding:24px">加载中… Loading…</p></div>
+    <script>
+      // On-screen error reporter: helps debug devices without a console (e.g. iPad apps)
+      (function () {
+        function show(msg) {
+          var box = document.getElementById('__err');
+          if (!box) {
+            box = document.createElement('pre');
+            box.id = '__err';
+            box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;max-height:50vh;overflow:auto;margin:0;padding:12px;background:#300;color:#fcc;font:12px monospace;white-space:pre-wrap;z-index:999999';
+            (document.body || document.documentElement).appendChild(box);
+          }
+          box.textContent += msg + '\n\n';
+        }
+        window.addEventListener('error', function (e) {
+          show('[错误] ' + (e.message || e) + (e.filename ? '\n' + e.filename + ':' + e.lineno + ':' + e.colno : '') + (e.error && e.error.stack ? '\n' + e.error.stack : ''));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason;
+          show('[Promise 错误] ' + (r && (r.stack || r.message) || r));
+        });
+        show.ua = navigator.userAgent;
+        window.__showError = show;
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
