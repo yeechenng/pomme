@@ -69,11 +69,36 @@ export function useMidi({ onNoteOn, onNoteOff, onSustainChange }: UseMidiOptions
       }
     };
 
+    const getInputs = (access: MIDIAccess): MIDIInput[] => {
+      const rawInputs = (access as unknown as { inputs?: unknown }).inputs;
+      if (!rawInputs) return [];
+      // Compatibility with older Web MIDI shims (e.g. iOS Web MIDI Browser)
+      if (typeof rawInputs === 'function') {
+        const res = (rawInputs as () => unknown)();
+        return Array.isArray(res) ? (res as MIDIInput[]) : [];
+      }
+      if (Array.isArray(rawInputs)) {
+        return rawInputs as MIDIInput[];
+      }
+      const list: MIDIInput[] = [];
+      if (typeof (rawInputs as MIDIInputMap).forEach === 'function') {
+        (rawInputs as MIDIInputMap).forEach((input) => {
+          if (input) list.push(input);
+        });
+      } else if (typeof (rawInputs as Iterable<MIDIInput>)[Symbol.iterator] === 'function') {
+        for (const item of rawInputs as Iterable<MIDIInput | [string, MIDIInput]>) {
+          const input = Array.isArray(item) ? item[1] : item;
+          if (input) list.push(input);
+        }
+      }
+      return list;
+    };
+
     const syncInputs = () => {
       if (!midiAccess || !active) return;
       const names: string[] = [];
-      midiAccess.inputs.forEach((input) => {
-        if (input.state === 'connected') {
+      getInputs(midiAccess).forEach((input) => {
+        if (input.state !== 'disconnected') {
           names.push(input.name || 'MIDI Piano');
           input.onmidimessage = handleMidiMessage;
         }
@@ -87,29 +112,41 @@ export function useMidi({ onNoteOn, onNoteOff, onSustainChange }: UseMidiOptions
       });
     };
 
-    navigator
-      .requestMIDIAccess({ sysex: false })
-      .then((access) => {
-        if (!active) return;
-        midiAccess = access;
-        syncInputs();
-        access.onstatechange = syncInputs;
-      })
-      .catch(() => {
-        if (!active) return;
-        setState({
-          supported: true,
-          connected: false,
-          deviceNames: [],
-          error: '未能获取 MIDI 权限，请检查浏览器地址栏权限设置。',
-          isIPadWebKit,
-        });
+    const onSuccess = (access: MIDIAccess) => {
+      if (!active) return;
+      midiAccess = access;
+      syncInputs();
+      access.onstatechange = syncInputs;
+    };
+
+    const onError = () => {
+      if (!active) return;
+      setState({
+        supported: true,
+        connected: false,
+        deviceNames: [],
+        error: '未能获取 MIDI 权限，请检查浏览器地址栏权限设置。',
+        isIPadWebKit,
       });
+    };
+
+    try {
+      const req = navigator.requestMIDIAccess({ sysex: false });
+      // Use two-arg .then(onSuccess, onError) instead of .then().catch()
+      // because iOS Web MIDI Browser's non-standard thenable returns undefined from .then()
+      if (req && typeof req.then === 'function') {
+        req.then(onSuccess, onError);
+      } else {
+        onError();
+      }
+    } catch {
+      onError();
+    }
 
     return () => {
       active = false;
       if (midiAccess) {
-        midiAccess.inputs.forEach((input) => {
+        getInputs(midiAccess).forEach((input) => {
           input.onmidimessage = null;
         });
         midiAccess.onstatechange = null;
